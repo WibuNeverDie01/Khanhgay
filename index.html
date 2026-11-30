@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Thi Trắc Nghiệm Tin Học 10 - Bài 13 &amp; 14 (KNTT)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --border: #cbd5e1;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      touch-action: manipulation;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 14px 12px 96px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      margin-bottom: 14px;
+      border: 1px solid #e2e8f0;
+    }
+
+    h1, h2, h3 {
+      margin: 0 0 10px;
+      line-height: 1.3;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 16px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .badge.warn {
+      background: var(--warning-soft);
+      color: #b45309;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 16px; /* >=16px de iOS khong tu dong zoom */
+      outline: none;
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 6px;
+      display: none;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 48px;
+      transition: transform 0.08s, background-color 0.2s, opacity 0.2s;
+      text-align: center;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-sm {
+      padding: 8px 12px;
+      min-height: 38px;
+      font-size: 14px;
+      border-radius: 10px;
+    }
+
+    /* Sticky header khi dang thi */
+    .exam-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e2e8f0;
+      padding: 10px 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    .exam-header-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .student-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .student-name-line {
+      font-weight: 700;
+      font-size: 15px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .progress-line {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .timer-box {
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      font-size: 18px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid #bfdbfe;
+      flex-shrink: 0;
+    }
+
+    .timer-box.warn {
+      background: var(--warning-soft);
+      color: #b45309;
+      border-color: #fde68a;
+    }
+
+    .timer-box.danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #fecaca;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+
+    .toolbar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .q-num-btn {
+      height: 40px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .q-num-btn.answered {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .q-num-btn.current {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .q-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+      margin-bottom: 10px;
+    }
+
+    .q-text {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 14px;
+      min-height: 52px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 15.5px;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      font-weight: 600;
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 800;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .option-btn.selected .opt-letter {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Bottom nav bar tren dien thoai */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid #e2e8f0;
+      padding: 10px 12px;
+      box-shadow: 0 -2px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    .bottom-bar-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .bottom-bar-inner .btn {
+      flex: 1;
+      padding: 12px 10px;
+      font-size: 15px;
+    }
+
+    .bottom-bar-inner .btn-submit {
+      flex: 1.25;
+    }
+
+    /* Modal xac nhan (thay cho confirm de khong bi chan tren mobile WebView) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 420px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .modal-actions .btn {
+      flex: 1;
+    }
+
+    /* Man hinh ket qua */
+    .score-hero {
+      text-align: center;
+      padding: 16px 10px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #eff6ff, #f8fafc);
+      border: 1px solid #dbeafe;
+      margin-bottom: 16px;
+    }
+
+    .score-big {
+      font-size: 44px;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1.1;
+      margin: 6px 0;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .info-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+
+    .info-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .review-card {
+      border-left: 5px solid var(--border);
+    }
+
+    .review-card.is-correct {
+      border-left-color: var(--success);
+    }
+
+    .review-card.is-wrong {
+      border-left-color: var(--danger);
+    }
+
+    .rev-opt {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 8px;
+      font-size: 14.5px;
+    }
+
+    .rev-opt.correct {
+      background: var(--success-soft);
+      border-color: #86efac;
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .rev-opt.wrong-chosen {
+      background: var(--danger-soft);
+      border-color: #fca5a5;
+      color: #7f1d1d;
+      font-weight: 600;
+    }
+
+    .explain-box {
+      margin-top: 10px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      font-size: 14px;
+      color: #78350f;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 14px;
+      gap: 8px;
+    }
+
+    .history-item:last-child {
+      border-bottom: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    code {
+      background: #f1f5f9;
+      padding: 2px 5px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      color: #be123c;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MÀN HÌNH 1: BẮT ĐẦU -->
+  <div id="screen-start" class="container">
+    <div class="card">
+      <div style="font-size:13px; font-weight:700; color:var(--primary); text-transform:uppercase; letter-spacing:0.5px;">
+        Tin học 10 – Kết nối tri thức
+      </div>
+      <h1 style="font-size:22px; margin-top:4px;">Kiểm tra Trắc nghiệm: Bài 13 &amp; Bài 14</h1>
+      <p style="color:var(--muted); margin:0 0 10px; font-size:15px;">
+        Chủ đề 4: Đồ họa Vector với Inkscape (Nâng cao &amp; Câu hỏi bẫy)
+      </p>
+
+      <div class="badge-row">
+        <span class="badge">20 câu / lượt thi</span>
+        <span class="badge">Thời gian: 20 phút</span>
+        <span class="badge warn">Mức độ: Khó &amp; Mẹo</span>
+      </div>
+
+      <div class="form-group">
+        <label for="input-name">Họ và tên thí sinh <span style="color:var(--danger)">*</span></label>
+        <input type="text" id="input-name" placeholder="Ví dụ: Nguyễn Văn An" autocomplete="name" />
+        <div id="name-error" class="error-msg">Vui lòng nhập họ và tên trước khi vào thi!</div>
+      </div>
+
+      <div class="form-group">
+        <label for="input-class">Lớp (không bắt buộc)</label>
+        <input type="text" id="input-class" placeholder="Ví dụ: 10A1" />
+      </div>
+
+      <button type="button" id="btn-start" class="btn btn-primary">
+        Bắt đầu làm bài (20:00)
+      </button>
+
+      <ul style="margin:14px 0 0; padding-left:18px; color:var(--muted); font-size:13.5px;">
+        <li>Mỗi lần bắt đầu sẽ rút ngẫu nhiên <strong>20 câu</strong> (10 câu Bài 13 + 10 câu Bài 14) từ ngân hàng 30 câu chuyên sâu.</li>
+        <li>Thứ tự câu hỏi và cả 4 phương án A, B, C, D đều được trộn lại hoàn toàn.</li>
+        <li>Hết 20 phút hệ thống tự động thu bài và chấm điểm ngay.</li>
+      </ul>
+    </div>
+
+    <div id="history-card" class="card hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <h3 style="font-size:16px; margin:0;">Lịch sử làm bài gần đây</h3>
+        <button type="button" id="btn-clear-history" class="btn btn-outline btn-sm">Xóa</button>
+      </div>
+      <div id="history-list"></div>
+    </div>
+  </div>
+
+  <!-- MÀN HÌNH 2: ĐANG THI -->
+  <div id="screen-exam" class="hidden">
+    <div class="exam-header">
+      <div class="exam-header-inner">
+        <div class="student-meta">
+          <div class="student-name-line" id="hdr-student">Thí sinh</div>
+          <div class="progress-line">
+            Mã đề: <strong id="hdr-code"></strong> • Đã làm: <strong id="hdr-done">0/20</strong>
+          </div>
+        </div>
+        <div class="timer-box" id="timer-display">20:00</div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="card" style="padding:12px 14px;">
+        <div class="toolbar-row" style="margin-bottom:0;">
+          <button type="button" id="btn-toggle-map" class="btn btn-outline btn-sm">
+            Bảng câu hỏi (<span id="map-count">0/20</span>) ▼
+          </button>
+          <button type="button" id="btn-toggle-view" class="btn btn-outline btn-sm">
+            Chế độ: Từng câu
+          </button>
+        </div>
+        <div id="q-map" class="q-grid hidden"></div>
+      </div>
+
+      <div id="questions-container"></div>
+    </div>
+
+    <div class="bottom-bar">
+      <div class="bottom-bar-inner">
+        <button type="button" id="btn-prev" class="btn btn-outline">◀ Trước</button>
+        <button type="button" id="btn-next" class="btn btn-outline">Tiếp ▶</button>
+        <button type="button" id="btn-open-submit" class="btn btn-success btn-submit">Nộp bài</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MÀN HÌNH 3: KẾT QUẢ -->
+  <div id="screen-result" class="container hidden">
+    <div class="card">
+      <div class="score-hero">
+        <div style="font-size:14px; font-weight:700; color:var(--muted);">PHIẾU KẾT QUẢ BÀI THI</div>
+        <div class="score-big" id="res-score">0.0</div>
+        <div style="font-weight:700; font-size:16px;" id="res-rank">Đánh giá</div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-item"><span>Thí sinh</span><strong id="res-name">-</strong></div>
+        <div class="info-item"><span>Mã đề &amp; Lớp</span><strong id="res-meta">-</strong></div>
+        <div class="info-item"><span>Số câu đúng</span><strong id="res-correct">0/20</strong></div>
+        <div class="info-item"><span>Thời gian làm</span><strong id="res-time">00:00</strong></div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <button type="button" id="btn-copy-result" class="btn btn-outline">
+          Copy kết quả để gửi nộp bài
+        </button>
+        <div id="copy-toast" style="display:none; text-align:center; color:var(--success); font-size:14px; font-weight:700;">
+          Đã sao chép kết quả vào bộ nhớ tạm!
+        </div>
+        <button type="button" id="btn-retry" class="btn btn-primary">
+          Thi lại đề mới (Trộn câu &amp; đáp án khác)
+        </button>
+        <button type="button" id="btn-back-home" class="btn btn-outline">
+          Đổi tên thí sinh
+        </button>
+      </div>
+    </div>
+
+    <div class="card" style="padding:14px 16px;">
+      <h3 style="font-size:17px; margin-bottom:10px;">Xem lại bài làm &amp; Giải thích mẹo</h3>
+      <div class="filter-tabs">
+        <button type="button" class="btn btn-outline btn-sm filter-tab active" data-filter="all">Tất cả (20)</button>
+        <button type="button" class="btn btn-outline btn-sm filter-tab" data-filter="wrong">Câu sai</button>
+        <button type="button" class="btn btn-outline btn-sm filter-tab" data-filter="correct">Câu đúng</button>
+      </div>
+    </div>
+
+    <div id="review-container"></div>
+  </div>
+
+  <!-- MODAL XÁC NHẬN NỘP BÀI -->
+  <div id="submit-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3 style="font-size:19px;">Xác nhận nộp bài?</h3>
+      <p id="modal-msg" style="color:var(--muted); margin:8px 0 0; font-size:15px;"></p>
+      <div class="modal-actions">
+        <button type="button" id="btn-cancel-submit" class="btn btn-outline">Làm tiếp</button>
+        <button type="button" id="btn-confirm-submit" class="btn btn-success">Nộp ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // ============================================================
+      // NGÂN HÀNG 30 CÂU HỎI CHUYÊN SÂU (15 CÂU BÀI 13 + 15 CÂU BÀI 14)
+      // Lưu ý: Không phương án nào tham chiếu chữ cái A/B/C/D để trộn đáp án chính xác 100%.
+      // ============================================================
+      var QUESTION_BANK = [
+        // --- BÀI 13: BỔ SUNG CÁC ĐỐI TƯỢNG ĐỒ HỌA (15 câu) ---
+        {
+          id: "13-1",
+          lesson: 13,
+          q: "Vẽ hình tròn màu đỏ trước, sau đó vẽ hình vuông màu xanh đè lên một phần hình tròn. Chọn cả hai hình rồi thực hiện lệnh Path -> Difference (Ctrl + -). Kết quả thu được là gì?",
+          options: [
+            "Hình tròn màu đỏ bị khoét mất phần giao với hình vuông (giữ lại phần hình tròn nằm ngoài hình vuông).",
+            "Hình vuông màu xanh bị khoét mất phần giao với hình tròn.",
+            "Phần giao nhau ở giữa hai hình được giữ lại và đổi sang màu xanh.",
+            "Hai hình hợp nhất thành một khối liền nhau mang màu của hình vuông."
+          ],
+          correct: 0,
+          explain: "Đối tượng vẽ trước (hình tròn) nằm ở lớp dưới, vẽ sau (hình vuông) nằm ở lớp trên. Phép hiệu (Difference) lấy phần thuộc hình lớp dưới nhưng không thuộc hình lớp trên."
+        },
+        {
+          id: "13-2",
+          lesson: 13,
+          q: "Khi thực hiện phép cắt Path -> Cut Path (Ctrl + Alt + /) với hai đối tượng hình khối đang có màu nền và đường viền chồng lên nhau, điểm khác biệt đặc trưng nhất so với phép chia Path -> Division (Ctrl + /) là gì?",
+          options: [
+            "Đường viền hình lớp dưới bị cắt tại các điểm giao với viền hình lớp trên và các mảnh tạo thành hoàn toàn không có màu tô nền.",
+            "Hình lớp dưới bị chia thành các vùng mảng kín và vẫn giữ nguyên màu tô nền ban đầu.",
+            "Hình lớp trên bị cắt làm đôi bởi hình lớp dưới và đổi sang màu trong suốt.",
+            "Cả hai hình cùng bị cắt nhỏ tại vùng giao nhau nhưng vẫn giữ nguyên màu nền cũ."
+          ],
+          correct: 0,
+          explain: "SGK Bài 13 lưu ý: Phép cắt (Cut Path) cắt viền hình lớp dưới bởi hai điểm giao ở viền với hình lớp trên, kết quả là các hình mới KHÔNG có màu (chỉ còn nét cắt)."
+        },
+        {
+          id: "13-3",
+          lesson: 13,
+          q: "Trong 6 phép ghép đối tượng của bảng chọn Path (Union, Difference, Intersection, Exclusion, Division, Cut Path), nhóm phép ghép nào cho kết quả hình dạng KHÔNG thay đổi khi hoán đổi thứ tự lớp trên và lớp dưới của hai hình?",
+          options: [
+            "Union (Hợp), Intersection (Giao), Exclusion (Hiệu đối xứng).",
+            "Union (Hợp), Intersection (Giao), Difference (Hiệu).",
+            "Intersection (Giao), Exclusion (Hiệu đối xứng), Division (Chia).",
+            "Union (Hợp), Exclusion (Hiệu đối xứng), Cut Path (Cắt)."
+          ],
+          correct: 0,
+          explain: "Hợp, Giao và Hiệu đối xứng có tính đối xứng (không phân biệt lớp trên/dưới về mặt hình dạng). Còn Difference, Division và Cut Path luôn tác động lên hình lớp dưới bằng hình lớp trên."
+        },
+        {
+          id: "13-4",
+          lesson: 13,
+          q: "Để thực hiện phép hiệu đối xứng (lấy toàn bộ phần hình thuộc hai đối tượng trừ đi phần giao nhau ở giữa) bằng tổ hợp phím tắt trong Inkscape, ta nhấn tổ hợp phím nào?",
+          options: [
+            "Ctrl + ^",
+            "Ctrl + *",
+            "Ctrl + /",
+            "Ctrl + -"
+          ],
+          correct: 0,
+          explain: "Phím tắt: Union (Ctrl + +), Difference (Ctrl + -), Intersection (Ctrl + *), Exclusion/Hiệu đối xứng (Ctrl + ^), Division (Ctrl + /), Cut Path (Ctrl + Alt + /)."
+        },
+        {
+          id: "13-5",
+          lesson: 13,
+          q: "Trong Inkscape, cặp thuộc tính Rx, Ry xuất hiện trên thanh điều khiển thuộc tính của những nhóm hình khối nào và có ý nghĩa giống nhau không?",
+          options: [
+            "Xuất hiện ở cả hình chữ nhật/vuông (bán kính góc bo) và hình tròn/elip (bán kính theo phương ngang và thẳng đứng).",
+            "Chỉ xuất hiện ở hình tròn/elip để chỉnh bán kính ngang và dọc; hình chữ nhật không có Rx, Ry.",
+            "Chỉ xuất hiện ở hình vuông/chữ nhật để chỉnh chiều rộng và chiều cao của cạnh.",
+            "Xuất hiện ở cả hình chữ nhật và hình đa giác/ngôi sao với cùng ý nghĩa là độ bo góc."
+          ],
+          correct: 0,
+          explain: "Đây là bẫy trùng tên thuộc tính trong SGK Bài 13: Hình chữ nhật dùng W, H (rộng, dài) và Rx, Ry (bán kính góc bo); Hình tròn/Elip cũng dùng Rx, Ry nhưng mang nghĩa bán kính ngang và thẳng đứng."
+        },
+        {
+          id: "13-6",
+          lesson: 13,
+          q: "Để biến một hình sao 5 cánh nhọn sắc thành hình bông hoa 5 cánh có đầu cánh tròn tù và phần lõm giữa các cánh nông hơn, cần chỉnh trực tiếp những thuộc tính nào trên thanh điều khiển thuộc tính?",
+          options: [
+            "Rounded và Spoke ratio.",
+            "Rx, Ry và Corners.",
+            "Start, End và Randomized.",
+            "Corners và Randomized."
+          ],
+          correct: 0,
+          explain: "Rounded điều chỉnh độ cong tại các đỉnh của hình sao/đa giác; Spoke ratio điều chỉnh tỉ lệ bán kính góc trong so với đỉnh ngoài (giúp cánh nông hay sâu)."
+        },
+        {
+          id: "13-7",
+          lesson: 13,
+          q: "Thuộc tính Spoke ratio của công cụ vẽ hình đa giác, hình sao trong Inkscape biểu thị chính xác đại lượng nào?",
+          options: [
+            "Tỉ lệ giữa bán kính từ tâm đến góc trong và bán kính từ tâm tới đỉnh đầu hình sao.",
+            "Tỉ lệ giữa chiều rộng và chiều cao của khung bao quanh hình sao.",
+            "Góc mở tính bằng độ giữa hai cạnh kề nhau của một cánh sao.",
+            "Tham số làm biến dạng ngẫu nhiên vị trí các đỉnh của hình sao."
+          ],
+          correct: 0,
+          explain: "Theo bảng thuộc tính Bài 13: Spoke ratio là tỉ lệ bán kính từ tâm đến góc trong và từ tâm đến đỉnh đầu hình sao (Randomized mới là làm méo hình ngẫu nhiên)."
+        },
+        {
+          id: "13-8",
+          lesson: 13,
+          q: "Vẽ một hình tròn bằng công cụ hình tròn/elip, sau đó nhập giá trị thuộc tính Start = 0 và End = 90 (đơn vị độ). Hình thu được sẽ là gì?",
+          options: [
+            "Một phần tư hình tròn (cung hoặc hình quạt ứng với góc 90 độ).",
+            "Hình tròn giữ nguyên nhưng bị xoay nghiêng một góc 90 độ.",
+            "Hình elip có bán kính ngang bằng 0 và bán kính đứng bằng 90.",
+            "Hình tròn đầy đủ nhưng có nét viền đứt đoạn dài 90 đơn vị."
+          ],
+          correct: 0,
+          explain: "Thuộc tính Start và End (đơn vị độ) xác định góc của điểm đầu và điểm cuối khi vẽ cung/hình quạt tròn hoặc elip."
+        },
+        {
+          id: "13-9",
+          lesson: 13,
+          q: "Một hình chữ nhật đang có nền vàng và viền đen nét liền. Muốn đổi đường viền thành nét đứt VÀ tô đường viền bằng màu chuyển tuyến tính (Linear gradient), em phải thao tác ở những trang nào trong hộp thoại Fill and Stroke?",
+          options: [
+            "Trang Stroke style để chọn kiểu nét đứt và trang Stroke paint để chọn kiểu tô màu chuyển cho viền.",
+            "Trang Stroke paint để chọn kiểu nét đứt và trang Fill để chọn màu chuyển cho viền.",
+            "Chỉ cần thao tác hoàn toàn trong trang Stroke style vì đây là nơi quản lý mọi thứ của viền.",
+            "Trang Fill để chọn kiểu nét đứt và trang Stroke style để chọn màu chuyển cho viền."
+          ],
+          correct: 0,
+          explain: "Mẹo hay nhầm: Fill = màu nền; Stroke paint = màu của nét vẽ (viền); Stroke style = kiểu nét vẽ (nét đứt, độ dày mỏng, đầu mút...)."
+        },
+        {
+          id: "13-10",
+          lesson: 13,
+          q: "Sự khác biệt giữa giá trị Opacity và giá trị A (Alpha) khi thiết lập màu trong hộp thoại Fill and Stroke là gì?",
+          options: [
+            "Opacity quy định độ trong suốt của toàn bộ đối tượng (cả nền và viền), còn A chỉ quy định độ trong suốt riêng của màu đang chọn (nền hoặc viền).",
+            "A quy định độ trong suốt của toàn bộ đối tượng, còn Opacity chỉ áp dụng cho đường viền.",
+            "Opacity chỉ hoạt động với màu đồng nhất, còn A chỉ hoạt động với màu chuyển Gradient.",
+            "Giá trị Opacity càng cao thì đối tượng càng mờ dần rồi biến mất."
+          ],
+          correct: 0,
+          explain: "Opacity (độ mờ đục tổng thể) tác động lên cả đối tượng (Opacity = 0% là trong suốt hoàn toàn, 100% là rõ hoàn toàn), trong khi Alpha (A) chỉ chỉnh riêng kênh màu Fill hoặc Stroke."
+        },
+        {
+          id: "13-11",
+          lesson: 13,
+          q: "Sau khi chọn một đối tượng trên vùng làm việc, muốn thiết lập nhanh MÀU VẼ (đường viền) bằng cách nháy trực tiếp vào một ô màu trên thanh bảng màu phía dưới màn hình, cần kết hợp phím nào?",
+          options: [
+            "Nhấn giữ phím Shift khi nháy chuột vào ô màu.",
+            "Nhấn giữ phím Ctrl khi nháy chuột vào ô màu.",
+            "Nhấn giữ phím Alt khi nháy chuột vào ô màu.",
+            "Nháy đúp chuột trái vào ô màu mà không cần giữ phím."
+          ],
+          correct: 0,
+          explain: "Nháy chuột bình thường vào bảng màu sẽ đổi màu tô (Fill); phải nhấn giữ phím Shift khi nháy chuột mới đổi màu vẽ/viền (Stroke)."
+        },
+        {
+          id: "13-12",
+          lesson: 13,
+          q: "Khi đang chọn kiểu tô màu chuyển (Gradient) trong hộp thoại Fill and Stroke, để hiển thị thanh điều khiển chỉnh vị trí và màu chuyển trực tiếp trên đối tượng, ta nháy vào biểu tượng nào phía dưới hộp thoại?",
+          options: [
+            "Biểu tượng cây bút (Edit gradient).",
+            "Biểu tượng ống nhỏ giọt (Sao chép màu).",
+            "Biểu tượng chữ X (Không màu).",
+            "Biểu tượng dấu chấm hỏi (Hủy đặt)."
+          ],
+          correct: 0,
+          explain: "SGK Bài 13 trang 71: Nháy vào biểu tượng cây bút phía dưới hộp thoại Fill and Stroke để thay đổi thông số của gradient (ống nhỏ giọt dùng để sao chép màu từ một vị trí khác)."
+        },
+        {
+          id: "13-13",
+          lesson: 13,
+          q: "Vẽ hình tròn A màu vàng trước, rồi vẽ hình tròn B cùng kích thước đè lệch sang một bên của hình A. Nếu thực hiện phép hiệu đối xứng Path -> Exclusion (Ctrl + ^) trên hai hình này, kết quả nhận được sẽ trông như thế nào?",
+          options: [
+            "Hai mảnh hình trăng khuyết đối diện nhau, còn phần giao nhau ở giữa bị khoét rỗng.",
+            "Một hình trăng khuyết duy nhất thuộc phần bên trái của hình tròn A.",
+            "Chỉ giữ lại phần hình thấu kính giao nhau ở chính giữa hai hình tròn.",
+            "Hai hình tròn hợp nhất thành một hình giống số 8 nằm ngang kín đặc màu."
+          ],
+          correct: 0,
+          explain: "Bẫy kinh điển! Exclusion lấy phần thuộc các hình TRỪ đi phần giao nhau ở giữa, nên khi 2 hình tròn giao nhau sẽ tạo ra 2 mảnh trăng khuyết hai bên (chứ không phải 1 mảnh như Difference)."
+        },
+        {
+          id: "13-14",
+          lesson: 13,
+          q: "Trong hộp thoại Fill and Stroke, sự khác nhau giữa hai kiểu tô Linear gradient và Radial gradient là gì?",
+          options: [
+            "Linear gradient chuyển màu dọc theo một đường thẳng, còn Radial gradient chuyển màu tỏa ra từ tâm đối tượng.",
+            "Linear gradient chỉ dùng tối đa 2 màu, còn Radial gradient dùng lặp lại mẫu hoa văn có sẵn.",
+            "Linear gradient chỉ dùng cho đường viền, còn Radial gradient chỉ dùng cho màu nền.",
+            "Linear gradient luôn chuyển từ màu đen sang trắng, còn Radial gradient cho phép chọn màu tự do."
+          ],
+          correct: 0,
+          explain: "Linear gradient là màu chuyển tuyến tính (dọc theo đoạn thẳng điều khiển), còn Radial gradient là màu chuyển tỏa tròn từ tâm của đối tượng."
+        },
+        {
+          id: "13-15",
+          lesson: 13,
+          q: "Để ghép nhiều hình tròn xếp chồng lên nhau thành một hình đám mây có ĐƯỜNG VIỀN LIỀN NÉT BAO QUANH bên ngoài và xóa bỏ hết các nét chồng chéo bên trong, cần thực hiện lệnh nào?",
+          options: [
+            "Chọn tất cả hình tròn rồi thực hiện Path -> Union (Ctrl + +).",
+            "Chọn tất cả hình tròn rồi thực hiện Object -> Group (Ctrl + G).",
+            "Chọn tất cả hình tròn rồi thực hiện Path -> Exclusion (Ctrl + ^).",
+            "Chọn tất cả hình tròn rồi thực hiện Path -> Division (Ctrl + /)."
+          ],
+          correct: 0,
+          explain: "Rất dễ nhầm với Group! Lệnh Group chỉ gom các hình tròn lại để di chuyển cùng nhau nhưng các đường viền bên trong vẫn còn nguyên; chỉ có Path -> Union mới hợp nhất thành một đường bao duy nhất."
+        },
+
+        // --- BÀI 14: LÀM VIỆC VỚI ĐỐI TƯỢNG ĐƯỜNG VÀ VĂN BẢN (15 câu) ---
+        {
+          id: "14-1",
+          lesson: 14,
+          q: "Điểm khác biệt bản chất nhất giữa 'hình khối' (như hình chữ nhật vẽ sẵn) và 'đối tượng tự do dạng đường' (Path) trong Inkscape là gì?",
+          options: [
+            "Khi điều chỉnh hình khối thì đặc trưng toán học của khối đó không đổi, còn đối tượng đường có thể chỉnh sửa từng đoạn và từng điểm neo độc lập.",
+            "Hình khối không thể thay đổi màu viền, còn đối tượng đường có thể chỉnh cả màu nền và viền.",
+            "Hình khối không thể phóng to hay xoay góc, còn đối tượng đường thực hiện được mọi phép biến đổi.",
+            "Hình khối được tạo thành từ các đoạn cong Bezier, còn đối tượng đường chỉ gồm các đoạn thẳng."
+          ],
+          correct: 0,
+          explain: "SGK Bài 14: Hình khối được định nghĩa bởi tính chất toán học chặt chẽ (chỉnh xong đặc trưng vẫn không đổi, ví dụ chữ nhật vẫn là chữ nhật); đối tượng đường cho phép chỉnh các đoạn độc lập tạo hình dạng mới."
+        },
+        {
+          id: "14-2",
+          lesson: 14,
+          q: "Về mặt biểu diễn, mỗi ĐOẠN CONG trong đối tượng đường của Inkscape được xác định bởi bao nhiêu điểm và chúng đóng vai trò gì?",
+          options: [
+            "4 điểm (2 điểm đầu mút và 2 điểm điều khiển); mỗi điểm điều khiển kết hợp với một điểm đầu mút tạo ra tiếp tuyến của đường cong tại điểm mút tương ứng.",
+            "3 điểm (2 điểm đầu mút và 1 điểm uốn nằm chính giữa đoạn cong).",
+            "2 điểm đầu mút và độ cong được cố định theo bán kính hình tròn ngoại tiếp.",
+            "4 điểm đầu mút nối tiếp nhau chia đoạn cong thành ba phần bằng nhau."
+          ],
+          correct: 0,
+          explain: "SGK Bài 14: Mỗi đoạn cong được biểu diễn bởi 4 điểm (2 điểm đầu mút và 2 điểm điều khiển). Điểm điều khiển + điểm đầu mút tạo nên tiếp tuyến tại điểm mút đó."
+        },
+        {
+          id: "14-3",
+          lesson: 14,
+          q: "Khi dùng công cụ tinh chỉnh điểm nháy vào một đối tượng đường, điểm neo nào được kí hiệu bằng HÌNH THOI và tính chất của nó là gì?",
+          options: [
+            "Điểm neo góc (corner node); hai đường chỉ hướng hai bên có thể tạo góc bất kì để đường tạo chỗ gấp khúc nhọn.",
+            "Điểm neo trơn (smooth node); hai đường chỉ hướng luôn nằm thẳng hàng cùng phương với nhau.",
+            "Điểm neo góc (corner node); không bao giờ có đường chỉ hướng gắn kèm theo.",
+            "Điểm neo trơn (smooth node); dùng để khóa cố định vị trí đối tượng không cho dịch chuyển."
+          ],
+          correct: 0,
+          explain: "Điểm neo trơn kí hiệu bởi hình vuông hay hình tròn; điểm neo góc kí hiệu bởi hình thoi (hai đường chỉ hướng có thể chỉnh góc độc lập)."
+        },
+        {
+          id: "14-4",
+          lesson: 14,
+          q: "Tại một điểm neo trơn (kí hiệu hình vuông hoặc hình tròn) nằm giữa hai đoạn cong nối tiếp nhau, khi bạn kéo xoay một điểm chỉ hướng sang hướng khác thì điều gì sẽ xảy ra với đường chỉ hướng còn lại ở phía đối diện?",
+          options: [
+            "Đường chỉ hướng đối diện cũng tự động xoay theo để luôn giữ cùng phương (thẳng hàng) với đường chỉ hướng đang kéo.",
+            "Đường chỉ hướng đối diện đứng yên hoàn toàn nên tại điểm neo xuất hiện một góc nhọn.",
+            "Đường chỉ hướng đối diện tự động co ngắn về độ dài bằng 0.",
+            "Điểm neo đó tự động biến đổi sang kí hiệu hình thoi ngay lập tức."
+          ],
+          correct: 0,
+          explain: "SGK Bài 14 nhấn mạnh: Điểm neo trơn có hai đường chỉ hướng luôn cùng phương (thẳng hàng) với nhau nhằm đảm bảo đường cong chuyển tiếp trơn tru."
+        },
+        {
+          id: "14-5",
+          lesson: 14,
+          q: "Độ cong của đường tại mỗi điểm neo trong Inkscape phụ thuộc vào những yếu tố nào của đường chỉ hướng tại điểm đó?",
+          options: [
+            "Phụ thuộc vào phương, chiều và độ lớn (độ dài) của đường chỉ hướng và điểm chỉ hướng.",
+            "Chỉ phụ thuộc vào độ dài của đoạn thẳng nối hai điểm neo kế tiếp.",
+            "Chỉ phụ thuộc vào độ dày đường nét (Stroke width) và loại điểm neo.",
+            "Phụ thuộc vào thứ tự lớp (Z-order) của đối tượng đường trên bản vẽ."
+          ],
+          correct: 0,
+          explain: "SGK Bài 14 trang 76: Khi thay đổi phương, chiều, độ lớn của điểm chỉ hướng và đường chỉ hướng tại một điểm, đoạn cong liên quan tới điểm đó sẽ thay đổi theo."
+        },
+        {
+          id: "14-6",
+          lesson: 14,
+          q: "Khi thực hiện vẽ đối tượng đường bằng công cụ Pen (Bezier) trong Inkscape, phát biểu nào sau đây là SAI?",
+          options: [
+            "Sau khi nháy chuột đặt các điểm neo, người dùng phải vẽ thủ công thêm các đoạn ở giữa để nối các điểm neo đó lại.",
+            "Có thể kết hợp nháy chuột và kéo thả tại vị trí điểm neo để tạo ngay đoạn cong.",
+            "Để kết thúc đường vẽ, có thể nhấn phím Enter hoặc nháy đúp chuột tại vị trí điểm neo cuối cùng.",
+            "Trước khi vẽ, có thể chọn kiểu tạo đường trên thanh điều khiển thuộc tính."
+          ],
+          correct: 0,
+          explain: "Trong Inkscape, khi xác định các điểm neo trên bản vẽ, các đoạn nối ở giữa sẽ TỰ ĐỘNG được tạo ra để nối các điểm neo đã có."
+        },
+        {
+          id: "14-7",
+          lesson: 14,
+          q: "Trong bài thực hành vẽ chiếc lá (hoặc thân con chuột) bắt đầu từ một hình chữ nhật, tại sao ngay sau khi vẽ hình chữ nhật ta phải chọn lệnh Path -> Object to Path?",
+          options: [
+            "Để chuyển hình chữ nhật từ hình khối toán học sang đối tượng đường có bốn cạnh và các điểm neo rời nhau có thể chỉnh sửa độc lập.",
+            "Để tự động bo tròn bốn góc của hình chữ nhật thành hình elip.",
+            "Để gộp sẵn hai điểm neo cạnh trên của hình chữ nhật thành hình tam giác.",
+            "Để chuyển vùng tô nền của hình chữ nhật thành màu trong suốt."
+          ],
+          correct: 0,
+          explain: "Chưa qua Object to Path thì hình chữ nhật là hình khối (chỉ kéo được kích thước và góc bo); chọn Path -> Object to Path mới đưa nó thành đối tượng đường gồm các cạnh với các điểm neo rời nhau."
+        },
+        {
+          id: "14-8",
+          lesson: 14,
+          q: "Sau khi đã chuyển hình chữ nhật thành đối tượng đường (Path -> Object to Path), trình tự thao tác chuẩn xác nhất để tạo ra khung hình chiếc lá (như hướng dẫn Thực hành Bài 14) là gì?",
+          options: [
+            "Chọn 2 điểm neo cạnh trên rồi nhấn 'Gộp điểm' để thành hình tam giác; sau đó chọn 2 điểm neo cạnh dưới chuyển thành 'điểm neo trơn' rồi kéo đường chỉ hướng.",
+            "Chọn 2 điểm neo cạnh trên rồi nhấn 'Bỏ điểm'; sau đó chọn 2 điểm neo cạnh dưới nhấn 'Tách điểm'.",
+            "Chọn 2 điểm neo cạnh trên rồi nhấn 'Bỏ liên kết'; sau đó chọn 2 điểm neo cạnh dưới nhấn 'Thêm liên kết'.",
+            "Chọn cả 4 điểm neo rồi nhấn 'Chuyển thành điểm neo góc'; sau đó dùng lệnh Path -> Union."
+          ],
+          correct: 0,
+          explain: "Trong SGK Bài 14 (Nhiệm vụ 1: Vẽ chiếc lá): Gộp 2 điểm neo cạnh trên thành 1 điểm -> tạo tam giác; chuyển 2 điểm neo cạnh dưới thành điểm neo trơn để uốn thành dáng lá bầu."
+        },
+        {
+          id: "14-9",
+          lesson: 14,
+          q: "Trên thanh điều khiển thuộc tính của công cụ tinh chỉnh điểm (Node tool), điều kiện cần để sử dụng chức năng 'Thêm liên kết' (nối thêm một đoạn đường giữa hai điểm neo) là gì?",
+          options: [
+            "Hai điểm neo được chọn phải là hai điểm neo đầu mút (mỗi điểm đang liên kết với không quá một điểm khác).",
+            "Hai điểm neo được chọn phải đang nằm ở hai đối tượng hoàn toàn tách biệt nhau.",
+            "Hai điểm neo được chọn phải có sẵn ít nhất hai đoạn đường nối với các điểm khác.",
+            "Cả hai điểm neo được chọn bắt buộc phải là điểm neo trơn hình tròn."
+          ],
+          correct: 0,
+          explain: "Chi tiết cực mẹo ở SGK trang 77: 'Với hai điểm neo đầu mút (tức là điểm neo có liên kết với không quá một điểm khác) ta có thể thêm đường nối bằng cách chọn biểu tượng thêm liên kết'."
+        },
+        {
+          id: "14-10",
+          lesson: 14,
+          q: "Xét hai đối tượng đường đều được tạo từ đúng 5 đoạn cong nối tiếp nhau: đối tượng (1) là đường HỞ, đối tượng (2) là đường KHÉP KÍN. Số điểm neo tối thiểu của đối tượng (1) và (2) lần lượt là bao nhiêu?",
+          options: [
+            "Đường hở có 6 điểm neo; đường khép kín có 5 điểm neo.",
+            "Đường hở có 5 điểm neo; đường khép kín có 6 điểm neo.",
+            "Cả hai đối tượng đều có đúng 5 điểm neo.",
+            "Đường hở có 10 điểm neo; đường khép kín có 8 điểm neo."
+          ],
+          correct: 0,
+          explain: "Mẹo đếm hình học: n đoạn nối tiếp thành đường hở cần n + 1 điểm neo (5 + 1 = 6); nếu khép kín (điểm cuối trùng điểm đầu) thì chỉ có n điểm neo (5 điểm)."
+        },
+        {
+          id: "14-11",
+          lesson: 14,
+          q: "Khi chọn công cụ Text để làm việc với đối tượng văn bản, BỐN ô đầu tiên trên thanh điều khiển thuộc tính cho phép thay đổi những thông số nào?",
+          options: [
+            "Phông chữ, kiểu chữ (bình thường/nghiêng/đậm/đậm và nghiêng), cỡ chữ và khoảng cách giữa các dòng.",
+            "Phông chữ, màu chữ, màu viền chữ và góc xoay kí tự.",
+            "Cỡ chữ, căn lề đoạn văn, khoảng cách giữa các chữ cái và khoảng cách giữa các từ.",
+            "Kiểu chữ, độ dịch chuyển ngang dọc của từng kí tự và chế độ đặt chữ lên đường cong."
+          ],
+          correct: 0,
+          explain: "SGK Bài 14 trang 78: Bốn ô đầu tiên trên thanh điều khiển thuộc tính cho phép thay đổi phông chữ, kiểu chữ, cỡ chữ và khoảng cách giữa các dòng; năm ô phía sau chỉnh căn lề, khoảng cách kí tự/từ, dịch chuyển, xoay..."
+        },
+        {
+          id: "14-12",
+          lesson: 14,
+          q: "Sau khi bôi đen từng chữ cái trong một đối tượng văn bản để nâng cao, hạ thấp và xoay nghiêng từng kí tự một cách thủ công, bạn muốn xóa bỏ hết các tùy chỉnh xê dịch thủ công đó để dòng chữ trở lại thẳng hàng. Cần chọn lệnh nào?",
+          options: [
+            "Chọn đối tượng văn bản rồi chọn lệnh Text -> Remove Manual Kerns.",
+            "Chọn đối tượng văn bản rồi chọn lệnh Text -> Remove from Path.",
+            "Chọn đối tượng văn bản rồi chọn lệnh Path -> Object to Path.",
+            "Chọn đối tượng văn bản rồi chọn lệnh Object -> Ungroup."
+          ],
+          correct: 0,
+          explain: "Lệnh Text -> Remove Manual Kerns dùng để bỏ các tùy chỉnh thủ công (khoảng cách, dịch chuyển, xoay từng kí tự) đã đặt trên đối tượng văn bản."
+        },
+        {
+          id: "14-13",
+          lesson: 14,
+          q: "Sau khi chọn cả đối tượng văn bản và đối tượng đường rồi thực hiện Text -> Put on Path để chữ uốn theo đường cong, nếu muốn ĐƯỜNG CONG BIẾN MẤT khỏi bản vẽ mà dòng chữ VẪN UỐN LƯỢN theo dáng đó thì làm cách nào?",
+          options: [
+            "Chọn riêng đối tượng đường cong và đặt màu đường vẽ (Stroke) là không màu.",
+            "Chọn riêng đối tượng đường cong rồi nhấn phím Delete để xóa đường đi.",
+            "Chọn đối tượng văn bản rồi thực hiện lệnh Text -> Remove from Path.",
+            "Chọn đối tượng đường cong rồi đặt màu tô nền (Fill) là màu trắng."
+          ],
+          correct: 0,
+          explain: "Bẫy rất hay gặp! Nếu nhấn Delete xóa đường hoặc dùng Remove from Path thì chữ sẽ duỗi thẳng lại. SGK Bài 14 chỉ rõ: 'Để không hiển thị đường ta chọn màu đường vẽ là không màu'."
+        },
+        {
+          id: "14-14",
+          lesson: 14,
+          q: "Phát biểu nào sau đây là SAI khi làm việc với đối tượng văn bản (Text) trong Inkscape?",
+          options: [
+            "Nếu đã đặt đoạn văn bản uốn lượn theo một đường bằng Put on Path, ta không thể thay đổi định dạng của đoạn văn bản đó được nữa.",
+            "Trong một đoạn văn bản có nhiều chữ, ta có thể tô mỗi chữ bằng một màu khác nhau.",
+            "Trong một đoạn văn bản có nhiều chữ, ta có thể tùy chỉnh để mỗi chữ có độ cao thấp khác nhau.",
+            "Ta có thể đặt đoạn văn bản theo một khuôn dạng nhất định hoặc theo đường có hình dạng tùy ý."
+          ],
+          correct: 0,
+          explain: "Câu hỏi kiểm tra trang 79 SGK: Ngay cả khi đã đặt chữ chạy theo đường cong, đối tượng Text vẫn giữ nguyên khả năng sửa nội dung, đổi màu, cỡ, phông cho từng chữ cái."
+        },
+        {
+          id: "14-15",
+          lesson: 14,
+          q: "Khi dùng công cụ tinh chỉnh điểm (Node tool) nháy vào một hình chữ nhật mới vẽ (chưa qua Path -> Object to Path), ta chỉ thấy 3 tay cầm điều khiển ở các góc (2 hình vuông, 1 hình tròn). Vì sao sau khi chọn Path -> Object to Path lại xuất hiện 4 điểm neo hình thoi?",
+          options: [
+            "Vì lúc mới vẽ nó là hình khối (3 tay cầm chỉ để chỉnh rộng, cao và độ bo góc); khi chuyển sang Path nó thành đối tượng đường kín gồm 4 đoạn thẳng và 4 đỉnh góc độc lập.",
+            "Vì hình chữ nhật ban đầu bị ẩn bớt 1 góc để tiết kiệm bộ nhớ, chỉ khi chuyển sang Path mới vẽ nốt góc thứ tư.",
+            "Vì lệnh Object to Path tự động cắt hình chữ nhật làm 4 đối tượng rời nhau hoàn toàn.",
+            "Vì hình tròn bo góc tự động biến thành một điểm neo trơn nằm giữa cạnh trên."
+          ],
+          correct: 0,
+          explain: "Trước khi Object to Path, hình chữ nhật giữ nguyên cấu trúc toán học của hình khối (2 tay cầm vuông chỉnh W/H, 1 tay cầm tròn chỉnh Rx/Ry). Sau khi Object to Path, nó trở thành đường kín gồm 4 điểm neo góc (hình thoi)."
+        }
+      ];
+
+      // ============================================================
+      // TIỆN ÍCH AN TOÀN CHO MOBILE (LocalStorage fallback)
+      // ============================================================
+      var STORAGE_KEY = "tin10_kntt_b13_14_history_v1";
+      var memoryHistory = [];
+
+      function safeLoadHistory() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          var parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return memoryHistory;
+        }
+      }
+
+      function safeSaveHistory(list) {
+        memoryHistory = list;
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        } catch (e) {
+          // Bỏ qua nếu trình duyệt/file nội bộ chặn localStorage
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function shuffleArray(arr) {
+        var copy = arr.slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function formatSeconds(sec) {
+        var s = Math.max(0, Math.floor(sec));
+        var m = Math.floor(s / 60);
+        var r = s % 60;
+        return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
+      }
+
+      function genExamCode() {
+        var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        var code = "MD-";
+        for (var i = 0; i < 4; i++) {
+          code += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        return code;
+      }
+
+      // ============================================================
+      // TRẠNG THÁI BÀI THI
+      // ============================================================
+      var EXAM_DURATION_SEC = 20 * 60; // 20 phút
+      var LETTERS = ["A", "B", "C", "D"];
+
+      var state = {
+        studentName: "",
+        studentClass: "",
+        examCode: "",
+        questions: [],
+        answers: [], // mảng lưu index đáp án đã chọn (0..3) hoặc null
+        currentIndex: 0,
+        viewMode: "single", // "single" | "all"
+        endTimeMs: 0,
+        startTimeMs: 0,
+        timerId: null,
+        submitted: false,
+        lastResultSummary: ""
+      };
+
+      // DOM elements
+      var screenStart = document.getElementById("screen-start");
+      var screenExam = document.getElementById("screen-exam");
+      var screenResult = document.getElementById("screen-result");
+
+      var inputName = document.getElementById("input-name");
+      var inputClass = document.getElementById("input-class");
+      var nameError = document.getElementById("name-error");
+
+      var hdrStudent = document.getElementById("hdr-student");
+      var hdrCode = document.getElementById("hdr-code");
+      var hdrDone = document.getElementById("hdr-done");
+      var timerDisplay = document.getElementById("timer-display");
+      var mapCount = document.getElementById("map-count");
+      var qMap = document.getElementById("q-map");
+      var questionsContainer = document.getElementById("questions-container");
+
+      var btnPrev = document.getElementById("btn-prev");
+      var btnNext = document.getElementById("btn-next");
+      var btnToggleMap = document.getElementById("btn-toggle-map");
+      var btnToggleView = document.getElementById("btn-toggle-view");
+
+      var submitModal = document.getElementById("submit-modal");
+      var modalMsg = document.getElementById("modal-msg");
+
+      // ============================================================
+      // LỊCH SỬ THI
+      // ============================================================
+      function renderHistory() {
+        var list = safeLoadHistory();
+        var card = document.getElementById("history-card");
+        var container = document.getElementById("history-list");
+        if (!list.length) {
+          card.classList.add("hidden");
+          return;
+        }
+        card.classList.remove("hidden");
+        var html = "";
+        for (var i = 0; i < list.length; i++) {
+          var item = list[i];
+          html +=
+            '<div class="history-item">' +
+            '<div><strong>' + escapeHtml(item.name) + '</strong>' +
+            (item.cls ? ' (' + escapeHtml(item.cls) + ')' : '') +
+            '<div style="font-size:12px; color:var(--muted);">' + escapeHtml(item.code) + ' • ' + escapeHtml(item.date) + '</div></div>' +
+            '<div style="text-align:right; flex-shrink:0;">' +
+            '<strong style="color:var(--primary-dark); font-size:16px;">' + escapeHtml(item.score) + ' đ</strong>' +
+            '<div style="font-size:12px; color:var(--muted);">' + escapeHtml(item.correct) + '/20 câu</div>' +
+            '</div></div>';
+        }
+        container.innerHTML = html;
+      }
+
+      // ============================================================
+      // TẠO ĐỀ NGẪU NHIÊN 20 CÂU (10 BÀI 13 + 10 BÀI 14) & TRỘN ĐÁP ÁN
+      // ============================================================
+      function buildRandomizedExam() {
+        var b13 = shuffleArray(QUESTION_BANK.filter(function (x) { return x.lesson === 13; })).slice(0, 10);
+        var b14 = shuffleArray(QUESTION_BANK.filter(function (x) { return x.lesson === 14; })).slice(0, 10);
+        var picked = shuffleArray(b13.concat(b14));
+
+        return picked.map(function (qObj) {
+          var taggedOpts = qObj.options.map(function (optText, idx) {
+            return { text: optText, isCorrect: idx === qObj.correct };
+          });
+          var shuffledOpts = shuffleArray(taggedOpts);
+          var newCorrectIndex = 0;
+          for (var k = 0; k < shuffledOpts.length; k++) {
+            if (shuffledOpts[k].isCorrect) {
+              newCorrectIndex = k;
+              break;
+            }
+          }
+          return {
+            id: qObj.id,
+            lesson: qObj.lesson,
+            q: qObj.q,
+            options: shuffledOpts.map(function (o) { return o.text; }),
+            correctIndex: newCorrectIndex,
+            explain: qObj.explain
+          };
+        });
+      }
+
+      function startExam() {
+        var nameVal = inputName.value.trim();
+        if (!nameVal) {
+          nameError.style.display = "block";
+          inputName.focus();
+          return;
+        }
+        nameError.style.display = "none";
+
+        state.studentName = nameVal;
+        state.studentClass = inputClass.value.trim();
+        state.examCode = genExamCode();
+        state.questions = buildRandomizedExam();
+        state.answers = new Array(state.questions.length);
+        for (var i = 0; i < state.answers.length; i++) state.answers[i] = null;
+        state.currentIndex = 0;
+        state.viewMode = "single";
+        state.submitted = false;
+        state.startTimeMs = Date.now();
+        state.endTimeMs = state.startTimeMs + EXAM_DURATION_SEC * 1000;
+
+        hdrStudent.textContent = state.studentName + (state.studentClass ? " (" + state.studentClass + ")" : "");
+        hdrCode.textContent = state.examCode;
+        btnToggleView.textContent = "Chế độ: Từng câu";
+        qMap.classList.add("hidden");
+        btnToggleMap.innerHTML = 'Bảng câu hỏi (<span id="map-count">0/20</span>) ▼';
+        mapCount = document.getElementById("map-count");
+
+        screenStart.classList.add("hidden");
+        screenResult.classList.add("hidden");
+        screenExam.classList.remove("hidden");
+        window.scrollTo(0, 0);
+
+        renderExam();
+        startTimer();
+      }
+
+      // ============================================================
+      // ĐỒNG HỒ ĐẾM NGƯỢC (DÙNG Date.now() ĐỂ CHÍNH XÁC KHI TẮT MÀN HÌNH ĐT)
+      // ============================================================
+      function updateTimerUI() {
+        var remainingSec = Math.ceil((state.endTimeMs - Date.now()) / 1000);
+        if (remainingSec <= 0) {
+          timerDisplay.textContent = "00:00";
+          timerDisplay.className = "timer-box danger";
+          clearInterval(state.timerId);
+          state.timerId = null;
+          if (!state.submitted) {
+            submitModal.classList.remove("show");
+            finishExam(true);
+          }
+          return;
+        }
+        timerDisplay.textContent = formatSeconds(remainingSec);
+        if (remainingSec <= 60) {
+          timerDisplay.className = "timer-box danger";
+        } else if (remainingSec <= 5 * 60) {
+          timerDisplay.className = "timer-box warn";
+        } else {
+          timerDisplay.className = "timer-box";
+        }
+      }
+
+      function startTimer() {
+        if (state.timerId) clearInterval(state.timerId);
+        updateTimerUI();
+        state.timerId = setInterval(updateTimerUI, 500);
+      }
+
+      // ============================================================
+      // HIỂN THỊ BÀI THI & CHỌN ĐÁP ÁN
+      // ============================================================
+      function getAnsweredCount() {
+        var cnt = 0;
+        for (var i = 0; i < state.answers.length; i++) {
+          if (state.answers[i] !== null) cnt++;
+        }
+        return cnt;
+      }
+
+      function renderQuestionCard(index) {
+        var item = state.questions[index];
+        var chosen = state.answers[index];
+        var optsHtml = "";
+        for (var j = 0; j < item.options.length; j++) {
+          var isSel = chosen === j;
+          optsHtml +=
+            '<button type="button" class="option-btn' + (isSel ? ' selected' : '') + '" data-qidx="' + index + '" data-oidx="' + j + '">' +
+            '<span class="opt-letter">' + LETTERS[j] + '</span>' +
+            '<span>' + escapeHtml(item.options[j]) + '</span>' +
+            '</button>';
+        }
+        return (
+          '<div class="card">' +
+          '<div class="q-tag">Câu ' + (index + 1) + ' / ' + state.questions.length + ' • Bài ' + item.lesson + '</div>' +
+          '<div class="q-text">' + escapeHtml(item.q) + '</div>' +
+          '<div class="options-list">' + optsHtml + '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderProgressAndMap() {
+        var done = getAnsweredCount();
+        var total = state.questions.length;
+        hdrDone.textContent = done + "/" + total;
+        if (mapCount) mapCount.textContent = done + "/" + total;
+
+        var mapHtml = "";
+        for (var i = 0; i < total; i++) {
+          var cls = "q-num-btn";
+          if (state.answers[i] !== null) cls += " answered";
+          if (state.viewMode === "single" && i === state.currentIndex) cls += " current";
+          mapHtml += '<button type="button" class="' + cls + '" data-jump="' + i + '">' + (i + 1) + '</button>';
+        }
+        qMap.innerHTML = mapHtml;
+
+        if (state.viewMode === "single") {
+          btnPrev.style.display = "";
+          btnNext.style.display = "";
+          btnPrev.disabled = state.currentIndex === 0;
+          btnNext.disabled = state.currentIndex === total - 1;
+          btnPrev.style.opacity = btnPrev.disabled ? "0.45" : "1";
+          btnNext.style.opacity = btnNext.disabled ? "0.45" : "1";
+        } else {
+          btnPrev.style.display = "none";
+          btnNext.style.display = "none";
+        }
+      }
+
+      function renderExam() {
+        var html = "";
+        if (state.viewMode === "single") {
+          html = renderQuestionCard(state.currentIndex);
+        } else {
+          for (var i = 0; i < state.questions.length; i++) {
+            html += '<div id="q-anchor-' + i + '">' + renderQuestionCard(i) + '</div>';
+          }
+        }
+        questionsContainer.innerHTML = html;
+        renderProgressAndMap();
+      }
+
+      // Event delegation cho chọn đáp án
+      questionsContainer.addEventListener("click", function (e) {
+        var btn = e.target.closest(".option-btn");
+        if (!btn) return;
+        var qIdx = parseInt(btn.getAttribute("data-qidx"), 10);
+        var oIdx = parseInt(btn.getAttribute("data-oidx"), 10);
+        state.answers[qIdx] = oIdx;
+
+        // Cập nhật UI nhanh không giật lag
+        var parentList = btn.parentNode;
+        var allOpts = parentList.querySelectorAll(".option-btn");
+        for (var k = 0; k < allOpts.length; k++) {
+          allOpts[k].classList.remove("selected");
+        }
+        btn.classList.add("selected");
+        renderProgressAndMap();
+      });
+
+      // Nhảy câu từ bảng câu hỏi
+      qMap.addEventListener("click", function (e) {
+        var jBtn = e.target.closest("[data-jump]");
+        if (!jBtn) return;
+        var idx = parseInt(jBtn.getAttribute("data-jump"), 10);
+        state.currentIndex = idx;
+        if (state.viewMode === "single") {
+          renderExam();
+          window.scrollTo(0, 0);
+        } else {
+          renderProgressAndMap();
+          var el = document.getElementById("q-anchor-" + idx);
+          if (el) {
+            var y = el.getBoundingClientRect().top + window.pageYOffset - 74;
+            window.scrollTo({ top: y, behavior: "smooth" });
+          }
+        }
+      });
+
+      btnPrev.addEventListener("click", function () {
+        if (state.currentIndex > 0) {
+          state.currentIndex--;
+          renderExam();
+          window.scrollTo(0, 0);
+        }
+      });
+
+      btnNext.addEventListener("click", function () {
+        if (state.currentIndex < state.questions.length - 1) {
+          state.currentIndex++;
+          renderExam();
+          window.scrollTo(0, 0);
+        }
+      });
+
+      btnToggleMap.addEventListener("click", function () {
+        var isHidden = qMap.classList.toggle("hidden");
+        btnToggleMap.innerHTML = 'Bảng câu hỏi (<span id="map-count">' + getAnsweredCount() + '/20</span>) ' + (isHidden ? '▼' : '▲');
+        mapCount = document.getElementById("map-count");
+      });
+
+      btnToggleView.addEventListener("click", function () {
+        state.viewMode = state.viewMode === "single" ? "all" : "single";
+        btnToggleView.textContent = state.viewMode === "single" ? "Chế độ: Từng câu" : "Chế độ: Tất cả";
+        renderExam();
+        window.scrollTo(0, 0);
+      });
+
+      // ============================================================
+      // NỘP BÀI & CHẤM ĐIỂM
+      // ============================================================
+      document.getElementById("btn-open-submit").addEventListener("click", function () {
+        var done = getAnsweredCount();
+        var total = state.questions.length;
+        if (done < total) {
+          modalMsg.innerHTML =
+            "Bạn mới trả lời <strong>" + done + "/" + total + "</strong> câu. Vẫn còn <strong>" + (total - done) + "</strong> câu bỏ trống. Bạn có chắc muốn nộp bài ngay?";
+        } else {
+          modalMsg.innerHTML = "Bạn đã hoàn thành đủ <strong>" + total + "/" + total + "</strong> câu hỏi. Bạn muốn nộp bài và xem kết quả?";
+        }
+        submitModal.classList.add("show");
+      });
+
+      document.getElementById("btn-cancel-submit").addEventListener("click", function () {
+        submitModal.classList.remove("show");
+      });
+
+      document.getElementById("btn-confirm-submit").addEventListener("click", function () {
+        submitModal.classList.remove("show");
+        finishExam(false);
+      });
+
+      function finishExam(isAuto) {
+        if (state.submitted) return;
+        state.submitted = true;
+        if (state.timerId) {
+          clearInterval(state.timerId);
+          state.timerId = null;
+        }
+
+        var elapsedSec = Math.min(EXAM_DURATION_SEC, Math.max(1, Math.round((Date.now() - state.startTimeMs) / 1000)));
+        var correctCount = 0;
+        for (var i = 0; i < state.questions.length; i++) {
+          if (state.answers[i] === state.questions[i].correctIndex) {
+            correctCount++;
+          }
+        }
+        var scoreNum = (correctCount / state.questions.length) * 10;
+        var scoreStr = scoreNum.toFixed(1).replace(/\.0$/, "");
+
+        var rankText = "";
+        if (scoreNum >= 9) rankText = "Xuất sắc! Bẫy nào cũng vượt qua";
+        else if (scoreNum >= 8) rankText = "Giỏi! Nắm rất chắc Bài 13 & 14";
+        else if (scoreNum >= 6.5) rankText = "Khá! Lưu ý thêm vài câu mẹo";
+        else if (scoreNum >= 5) rankText = "Trung bình! Cần đọc kỹ lại lý thuyết SGK";
+        else rankText = "Cần ôn tập lại kỹ Bài 13 & 14 nhé!";
+
+        if (isAuto) {
+          rankText = "Hết giờ tự động nộp • " + rankText;
+        }
+
+        document.getElementById("res-score").textContent = scoreStr + " / 10";
+        document.getElementById("res-rank").textContent = rankText;
+        document.getElementById("res-name").textContent = state.studentName;
+        document.getElementById("res-meta").textContent = state.examCode + (state.studentClass ? " • Lớp " + state.studentClass : "");
+        document.getElementById("res-correct").textContent = correctCount + " / " + state.questions.length;
+        document.getElementById("res-time").textContent = formatSeconds(elapsedSec);
+
+        var now = new Date();
+        var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+        var dateStr = pad(now.getHours()) + ":" + pad(now.getMinutes()) + " - " + pad(now.getDate()) + "/" + pad(now.getMonth() + 1) + "/" + now.getFullYear();
+
+        state.lastResultSummary =
+          "KẾT QUẢ THI TIN HỌC 10 (BÀI 13 & 14 - KNTT)\n" +
+          "- Thí sinh: " + state.studentName + (state.studentClass ? " (Lớp " + state.studentClass + ")" : "") + "\n" +
+          "- Mã đề: " + state.examCode + "\n" +
+          "- Điểm: " + scoreStr + "/10 (" + correctCount + "/20 câu đúng)\n" +
+          "- Thời gian làm bài: " + formatSeconds(elapsedSec) + "\n" +
+          "- Thời điểm nộp: " + dateStr;
+
+        // Lưu lịch sử
+        var hist = safeLoadHistory();
+        hist.unshift({
+          name: state.studentName,
+          cls: state.studentClass,
+          code: state.examCode,
+          score: scoreStr,
+          correct: correctCount,
+          date: dateStr
+        });
+        if (hist.length > 10) hist = hist.slice(0, 10);
+        safeSaveHistory(hist);
+
+        screenExam.classList.add("hidden");
+        screenResult.classList.remove("hidden");
+        document.getElementById("copy-toast").style.display = "none";
+
+        // Reset filter tab về Tất cả
+        var tabs = document.querySelectorAll(".filter-tab");
+        for (var t = 0; t < tabs.length; t++) {
+          tabs[t].classList.toggle("active", tabs[t].getAttribute("data-filter") === "all");
+        }
+        renderReview("all");
+        window.scrollTo(0, 0);
+      }
+
+      function renderReview(filter) {
+        var container = document.getElementById("review-container");
+        var html = "";
+        var shown = 0;
+
+        for (var i = 0; i < state.questions.length; i++) {
+          var qObj = state.questions[i];
+          var chosen = state.answers[i];
+          var isRight = chosen === qObj.correctIndex;
+
+          if (filter === "wrong" && isRight) continue;
+          if (filter === "correct" && !isRight) continue;
+          shown++;
+
+          var statusBadge = isRight
+            ? '<span style="color:var(--success); font-weight:800;">✔ Đúng</span>'
+            : (chosen === null
+                ? '<span style="color:var(--warning); font-weight:800;">● Bỏ trống</span>'
+                : '<span style="color:var(--danger); font-weight:800;">✘ Sai</span>');
+
+          var optsHtml = "";
+          for (var j = 0; j < qObj.options.length; j++) {
+            var cls = "rev-opt";
+            var tag = "";
+            if (j === qObj.correctIndex) {
+              cls += " correct";
+              tag = " (Đáp án đúng)";
+            } else if (j === chosen && !isRight) {
+              cls += " wrong-chosen";
+              tag = " (Bạn chọn)";
+            }
+            optsHtml += '<div class="' + cls + '"><strong>' + LETTERS[j] + '.</strong> ' + escapeHtml(qObj.options[j]) + '<span>' + tag + '</span></div>';
+          }
+
+          html +=
+            '<div class="card review-card ' + (isRight ? 'is-correct' : 'is-wrong') + '">' +
+            '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px;">' +
+            '<span class="q-tag" style="margin:0;">Câu ' + (i + 1) + ' • Bài ' + qObj.lesson + '</span>' +
+            statusBadge +
+            '</div>' +
+            '<div class="q-text" style="font-size:16px;">' + escapeHtml(qObj.q) + '</div>' +
+            optsHtml +
+            '<div class="explain-box"><strong>Giải thích &amp; Mẹo:</strong> ' + escapeHtml(qObj.explain) + '</div>' +
+            '</div>';
+        }
+
+        if (shown === 0) {
+          html = '<div class="card" style="text-align:center; color:var(--muted);">Không có câu nào thuộc mục lọc này.</div>';
+        }
+        container.innerHTML = html;
+      }
+
+      // Filter tabs
+      document.querySelector(".filter-tabs").addEventListener("click", function (e) {
+        var tab = e.target.closest(".filter-tab");
+        if (!tab) return;
+        var allTabs = document.querySelectorAll(".filter-tab");
+        for (var i = 0; i < allTabs.length; i++) allTabs[i].classList.remove("active");
+        tab.classList.add("active");
+        renderReview(tab.getAttribute("data-filter"));
+      });
+
+      // Copy kết quả (hỗ trợ cả trình duyệt mobile cũ)
+      document.getElementById("btn-copy-result").addEventListener("click", function () {
+        var text = state.lastResultSummary;
+        var toast = document.getElementById("copy-toast");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            toast.style.display = "block";
+          }).catch(function () {
+            fallbackCopy(text, toast);
+          });
+        } else {
+          fallbackCopy(text, toast);
+        }
+      });
+
+      function fallbackCopy(text, toast) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand("copy");
+          toast.style.display = "block";
+        } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      // Nút điều hướng màn hình
+      document.getElementById("btn-start").addEventListener("click", startExam);
+
+      document.getElementById("btn-retry").addEventListener("click", function () {
+        startExam();
+      });
+
+      document.getElementById("btn-back-home").addEventListener("click", function () {
+        screenResult.classList.add("hidden");
+        screenStart.classList.remove("hidden");
+        renderHistory();
+        window.scrollTo(0, 0);
+      });
+
+      document.getElementById("btn-clear-history").addEventListener("click", function () {
+        safeSaveHistory([]);
+        renderHistory();
+      });
+
+      inputName.addEventListener("input", function () {
+        if (inputName.value.trim()) nameError.style.display = "none";
+      });
+
+      // Khởi tạo lịch sử khi mở trang
+      renderHistory();
+    })();
+  </script>
+</body>
+</html>
